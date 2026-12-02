@@ -23,7 +23,8 @@ logger = logging.getLogger(__name__)
 TIMEOUT_S = 10
 SLOW_TIMEOUT_S = 20
 HEDGE = 3                # identical first-alert requests sent at once; the first good answer is used
-LANGUAGE_NAMES = {"en": "English", "ta": "Tamil, in Tamil script", "hi": "Hindi, in Devanagari script"}
+LANGUAGE_NAMES = {"en": "English", "ta": "Tamil, in Tamil script", "hi": "Hindi, in Devanagari script",
+                  "te": "Telugu, in Telugu script", "kn": "Kannada, in Kannada script"}
 _client = None
 
 
@@ -92,6 +93,16 @@ async def quick_alert(anomaly: dict, zone_health: dict | None, language: str = "
     """Returns {"by": "gemma" | "rule", "model", "title", "body", "language", "ts", "facts"}. Raises on API errors."""
     if not config.GEMMA_READY:
         return rule_alert(anomaly, zone_health)
+    if config.USE_AZURE:
+        import litellm
+        f = _facts(anomaly, zone_health)
+        res = await asyncio.wait_for(litellm.acompletion(
+            model=f"azure/{config.AZURE_OPENAI_DEPLOYMENT}", api_key=config.AZURE_OPENAI_API_KEY,
+            api_base=config.AZURE_OPENAI_ENDPOINT, api_version=config.AZURE_OPENAI_API_VERSION,
+            messages=[{"role": "user", "content": _prompt(f, language)}], max_tokens=300), SLOW_TIMEOUT_S)
+        title, body = _parse(res.choices[0].message.content or "")
+        return {"by": "gemma", "model": config.GEMMA_MODEL, "language": language, "ts": time.time(), "facts": f,
+                "title": title, "body": body}
     global _client
     if _client is None:
         from google import genai

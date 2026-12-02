@@ -32,23 +32,26 @@ last recorded run. It resets the demo's data.
 
 ## Languages, voice and screen sizes
 
-- **Language**: pick English, தமிழ் or हिन्दी from the selector in the header. The choice is remembered in the
-  browser and sent to the backend, so the agents (diagnosis, planner replies, inspector notes) write in it too.
-  `?lang=ta` in the URL opens the app in a language directly. Strings live in `frontend/src/i18n.tsx`;
-  to add a language, add one dictionary there and its name in `LANGUAGES` in `backend/aquasentinel/agents/service.py`.
+- **Language**: pick English, தமிழ், हिन्दी, తెలుగు or ಕನ್ನಡ from the selector in the header. The choice is remembered
+  in the browser and sent to the backend, so the agents (diagnosis, planner replies, inspector notes) write in it too.
+  `?lang=ta` (or `hi`, `te`, `kn`) in the URL opens the app in a language directly. English, Tamil and Hindi strings live
+  in `frontend/src/i18n.tsx`, Telugu and Kannada in `frontend/src/locales/`. To add a language: add its dictionary and
+  an entry in `LANGS` there, its code in `LANGUAGE_CODES` in `backend/aquasentinel/config.py`, and its name in
+  `LANGUAGES` (`agents/service.py`) and `LANGUAGE_NAMES` (`agents/edge.py`, `agents/voice.py`). A test checks the
+  backend lists agree.
 - **Typing in any language**: mission requests and Ask the Lake questions go to Gemini as written.
   Ask the Lake answers in the language of the question.
 - **Voice**: the microphone button beside the mission box and the Ask the Lake box. Chrome, Edge and Safari use
   the browser's speech recogniser in the selected language. Other browsers record a short clip that Gemini
   transcribes (`POST /api/transcribe`, needs the key). The microphone works only on https or localhost.
-- **Still English**: the PDF report (the PDF library cannot shape Tamil or Devanagari), the fish-health model's
+- **Still English**: the PDF report (the PDF library cannot shape Indic scripts), the fish-health model's
   advice on the Zone health page (it comes from `../Aquaculture_Model`; the farmer view rewords it in the chosen language),
   tool-call details and backend error messages.
   A stored diagnosis stays in the language it was written in; use "Diagnose again" after switching.
 - **Phones and tablets**: one column with a bottom tab bar on phones, two columns from 1024 px. To open it on a
   device on the same Wi-Fi: `HOST=0.0.0.0 ./run.sh` (trusted networks only; there is no login).
 
-The Tamil and Hindi interface text was machine-written. Have a native speaker review it before public use.
+The Tamil, Hindi, Telugu and Kannada interface text was machine-written. Have a native speaker review it before public use.
 
 ## What is where
 
@@ -88,7 +91,7 @@ Built with Google's Agent Development Kit. These use `GEMINI_MODEL` from `.env`.
 | Planner | Request → waypoint route; decides how to react to an anomaly | lake map, transect builder, `push_waypoints`, `start_plume_trace` |
 | Visual inspector | Camera frame → bloom, foam, oil sheen, waste, outfall | image only |
 | Diagnostician | Sensors + image + CPCB + zone health → probable cause with evidence | stats, readings, baseline, CPCB, zone health |
-| Reporter | Ask the Lake answers, report narrative, alerts in English, Tamil, Hindi, and the farmer brief | stats, period comparison, anomalies, diagnoses, CPCB, zone health |
+| Reporter | Ask the Lake answers, report narrative, alerts in English, Tamil, Hindi, Telugu and Kannada, and the farmer brief | stats, period comparison, anomalies, diagnoses, CPCB, zone health |
 
 Two optional features use their own model on the same key:
 

@@ -1,11 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api } from './api'
+import { kn } from './locales/kn'
+import { te } from './locales/te'
 
 /** UI languages. `speech` is the locale given to the browser's speech recogniser. */
 export const LANGS = [
   { code: 'en', name: 'English', speech: 'en-IN' },
   { code: 'ta', name: 'தமிழ்', speech: 'ta-IN' },
   { code: 'hi', name: 'हिन्दी', speech: 'hi-IN' },
+  { code: 'te', name: 'తెలుగు', speech: 'te-IN' },
+  { code: 'kn', name: 'ಕನ್ನಡ', speech: 'kn-IN' },
 ] as const
 export type Lang = (typeof LANGS)[number]['code']
 
@@ -135,7 +139,7 @@ const en = {
   'rep.narrative': 'Gemini narrative', 'rep.generate': 'Generate report', 'rep.off': 'so reports contain the data tables only, with no written narrative.',
   'rep.none': 'No reports yet.', 'rep.ai': 'tables + Gemini narrative', 'rep.tables': 'tables only', 'rep.pdf': 'PDF',
   'al.title': 'Community alerts',
-  'al.intro': 'An alert for nearby residents in English, Tamil and Hindi, written by Gemini from an anomaly’s diagnosis. Copy the text into your SMS or messaging channel; this app does not send messages itself. Have a native speaker check the Tamil and Hindi before sending.',
+  'al.intro': 'An alert for nearby residents in English, Tamil, Hindi, Telugu and Kannada, written by Gemini from an anomaly’s diagnosis. Copy the text into your SMS or messaging channel; this app does not send messages itself. Have a native speaker check each translation before sending.',
   'al.off': 'so alerts cannot be written.',
   'al.noDiag': 'No diagnosed anomaly yet. An alert is written from a diagnosis, so trigger a scenario on the Live page and wait for the diagnosis.',
   'al.choose': 'Choose an anomaly…', 'al.write': 'Write alerts', 'al.copy': 'Copy', 'al.copied': 'Copied', 'al.anomaly': 'Anomaly',
@@ -319,7 +323,7 @@ const ta: Record<Key, string> = {
   'rep.narrative': 'Gemini விளக்கம்', 'rep.generate': 'அறிக்கை உருவாக்கு', 'rep.off': 'அதனால் அறிக்கைகளில் தரவு அட்டவணைகள் மட்டுமே இருக்கும்; எழுத்து விளக்கம் இருக்காது.',
   'rep.none': 'இன்னும் அறிக்கைகள் இல்லை.', 'rep.ai': 'அட்டவணைகள் + Gemini விளக்கம்', 'rep.tables': 'அட்டவணைகள் மட்டும்', 'rep.pdf': 'PDF',
   'al.title': 'சமூக எச்சரிக்கைகள்',
-  'al.intro': 'முரண்பாட்டின் நோயறிதலிலிருந்து Gemini எழுதும், அருகில் வசிப்போருக்கான எச்சரிக்கை; ஆங்கிலம், தமிழ், இந்தி ஆகிய மொழிகளில். உரையை நகலெடுத்து உங்கள் SMS அல்லது செய்திச் சேவையில் ஒட்டவும்; இந்தச் செயலி தானாகச் செய்திகளை அனுப்பாது. அனுப்பும் முன் தமிழ், இந்தி உரைகளைத் தாய்மொழியாளர் ஒருவர் சரிபார்க்கட்டும்.',
+  'al.intro': 'முரண்பாட்டின் நோயறிதலிலிருந்து Gemini எழுதும், அருகில் வசிப்போருக்கான எச்சரிக்கை; ஆங்கிலம், தமிழ், இந்தி, தெலுங்கு, கன்னடம் ஆகிய மொழிகளில். உரையை நகலெடுத்து உங்கள் SMS அல்லது செய்திச் சேவையில் ஒட்டவும்; இந்தச் செயலி தானாகச் செய்திகளை அனுப்பாது. அனுப்பும் முன் ஒவ்வொரு மொழிபெயர்ப்பையும் அந்த மொழியின் தாய்மொழியாளர் ஒருவர் சரிபார்க்கட்டும்.',
   'al.off': 'அதனால் எச்சரிக்கைகளை எழுத முடியாது.',
   'al.noDiag': 'நோயறிதல் பெற்ற முரண்பாடு இன்னும் இல்லை. எச்சரிக்கை நோயறிதலிலிருந்து எழுதப்படுவதால், நேரடிப் பக்கத்தில் ஒரு நிகழ்வைத் தொடங்கி நோயறிதலுக்காகக் காத்திருக்கவும்.',
   'al.choose': 'முரண்பாட்டைத் தேர்ந்தெடுக்கவும்…', 'al.write': 'எச்சரிக்கைகளை எழுது', 'al.copy': 'நகலெடு', 'al.copied': 'நகலெடுக்கப்பட்டது', 'al.anomaly': 'முரண்பாடு',
@@ -502,7 +506,7 @@ const hi: Record<Key, string> = {
   'rep.narrative': 'Gemini विवरण', 'rep.generate': 'रिपोर्ट बनाएँ', 'rep.off': 'इसलिए रिपोर्ट में केवल डेटा तालिकाएँ होंगी, लिखित विवरण नहीं।',
   'rep.none': 'अभी कोई रिपोर्ट नहीं।', 'rep.ai': 'तालिकाएँ + Gemini विवरण', 'rep.tables': 'केवल तालिकाएँ', 'rep.pdf': 'PDF',
   'al.title': 'सामुदायिक चेतावनियाँ',
-  'al.intro': 'आसपास के निवासियों के लिए अंग्रेज़ी, तमिल और हिंदी में चेतावनी, जिसे Gemini विसंगति के निदान से लिखता है। पाठ कॉपी करके अपने SMS या मैसेजिंग चैनल में डालें; यह ऐप ख़ुद संदेश नहीं भेजता। भेजने से पहले तमिल और हिंदी पाठ किसी मातृभाषी से जँचवा लें।',
+  'al.intro': 'आसपास के निवासियों के लिए अंग्रेज़ी, तमिल, हिंदी, तेलुगु और कन्नड़ में चेतावनी, जिसे Gemini विसंगति के निदान से लिखता है। पाठ कॉपी करके अपने SMS या मैसेजिंग चैनल में डालें; यह ऐप ख़ुद संदेश नहीं भेजता। भेजने से पहले हर अनुवाद उस भाषा के किसी मातृभाषी से जँचवा लें।',
   'al.off': 'इसलिए चेतावनियाँ नहीं लिखी जा सकतीं।',
   'al.noDiag': 'अभी किसी विसंगति का निदान नहीं हुआ। चेतावनी निदान से लिखी जाती है, इसलिए लाइव पृष्ठ पर कोई परिदृश्य शुरू करें और निदान का इंतज़ार करें।',
   'al.choose': 'विसंगति चुनें…', 'al.write': 'चेतावनियाँ लिखें', 'al.copy': 'कॉपी करें', 'al.copied': 'कॉपी हो गया', 'al.anomaly': 'विसंगति',
@@ -569,7 +573,7 @@ const hi: Record<Key, string> = {
   "fx.hour_sin": "दिन का समय", "fx.hour_cos": "दिन का समय", "fx.missing_frac_1h": "छूटा हुआ डेटा, पिछला घंटा",
 }
 
-const DICT: Record<Lang, Record<Key, string>> = { en, ta, hi }
+const DICT: Record<Lang, Record<Key, string>> = { en, ta, hi, te, kn }
 export type T = (key: Key, vars?: Record<string, string | number | null | undefined>) => string
 /** Translate a key built at run time (for example `cause.${code}`); returns `fallback` when there is no such key. */
 export type TMaybe = (key: string, fallback: string, vars?: Record<string, string | number | null | undefined>) => string
@@ -581,7 +585,7 @@ interface Ctx { lang: Lang; setLang: (l: Lang) => void; t: T; tm: TMaybe; speech
 const I18n = createContext<Ctx>(null as never)
 
 function initial(): Lang {
-  const q = new URLSearchParams(location.search).get('lang')            // ?lang=ta|hi|en opens the app in that language
+  const q = new URLSearchParams(location.search).get('lang')            // ?lang=en|ta|hi|te|kn opens the app in that language
   if (q && q in DICT) return q as Lang
   try {
     const s = localStorage.getItem('lang')

@@ -33,6 +33,23 @@ GEMMA_READY = bool(GEMINI_API_KEY and GEMMA_MODEL)
 GEMINI_LIVE_MODEL = os.getenv("GEMINI_LIVE_MODEL", "").strip()   # Live API model for spoken conversation
 LIVE_READY = bool(GEMINI_API_KEY and GEMINI_LIVE_MODEL)
 
+# Azure OpenAI instead of Google: LLM_PROVIDER=azure runs every agent (and the first alert) on one Azure chat
+# deployment through LiteLLM. Gemini Live voice and Google Search grounding are Google-only, so they turn off.
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "gemini").strip().lower()
+AZURE_OPENAI_API_KEY = os.getenv("AZURE_OPENAI_API_KEY", "").strip()
+AZURE_OPENAI_ENDPOINT = os.getenv("AZURE_OPENAI_ENDPOINT", "").strip()
+AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "2024-10-21").strip()
+AZURE_OPENAI_DEPLOYMENT = os.getenv("AZURE_OPENAI_CHAT_DEPLOYMENT", "").strip()
+USE_AZURE = LLM_PROVIDER == "azure" and bool(AZURE_OPENAI_API_KEY and AZURE_OPENAI_ENDPOINT and AZURE_OPENAI_DEPLOYMENT)
+if USE_AZURE:
+    GEMINI_MODEL = AZURE_OPENAI_DEPLOYMENT      # the name the dashboard shows
+    GEMINI_READY = True
+    GEMINI_BACKEND = "azure_openai"
+    GROUNDING = False
+    GEMMA_MODEL = AZURE_OPENAI_DEPLOYMENT
+    GEMMA_READY = True
+    LIVE_READY = False
+
 DATA_SOURCE = os.getenv("DATA_SOURCE", "simulator").strip().lower()      # simulator | boat
 INGEST_API_KEY = os.getenv("INGEST_API_KEY", "").strip()
 REPLAN_MODE = os.getenv("REPLAN_MODE", "gemini").strip().lower()         # gemini | onboard
@@ -52,6 +69,10 @@ FIRESTORE_DATABASE = os.getenv("FIRESTORE_DATABASE", "(default)").strip()
 GCS_BUCKET = os.getenv("GCS_BUCKET", "").strip()
 LAKE_FILE = Path(os.getenv("LAKE_FILE", DATA_DIR / "lake.geojson"))
 POND_TZ = os.getenv("POND_TIMEZONE", "Asia/Kolkata")
+
+# Languages the dashboard and the agents support: English, Tamil, Hindi, Telugu, Kannada.
+# Names for the models are in agents/service.py (LANGUAGES), agents/edge.py and agents/voice.py.
+LANGUAGE_CODES = ("en", "ta", "hi", "te", "kn")
 
 # The six parameters the boat reports. `turbidity` is the sensor added for the fish-health model.
 PARAMS = ["ph", "do", "temp", "ec", "nitrate", "turbidity"]

@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 
 SESSION_LIMIT_S = 300
 MAX_SESSIONS = 3
-LANGUAGE_NAMES = {"en": "English", "ta": "Tamil", "hi": "Hindi"}
+LANGUAGE_NAMES = {"en": "English", "ta": "Tamil", "hi": "Hindi", "te": "Telugu", "kn": "Kannada"}
 TOOLS = {f.__name__: f for f in tools.REPORTER_TOOLS}
 _active = 0
 

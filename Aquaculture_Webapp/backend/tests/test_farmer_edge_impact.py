@@ -55,6 +55,23 @@ def test_farmer_brief_without_gemini(client):
     assert facts["zone"] == "SW" and facts["data_is_simulated"] is True
 
 
+def test_telugu_and_kannada_are_supported_everywhere(client):
+    from aquasentinel import config
+    from aquasentinel.agents import service, voice
+    before = main.hub.language
+    try:
+        for lang in ("te", "kn"):
+            assert client.post("/api/settings", json={"language": lang}).json() == {"language": lang}
+            assert client.get("/api/farmer", params={"zone": "SW", "lang": lang}).json()["language"] == lang
+        assert client.post("/api/settings", json={"language": "xx"}).status_code == 422
+    finally:
+        main.hub.language = before
+    # Every language the API accepts has a name for each model, and each alert is written in all of them
+    for names in (service.LANGUAGES, edge.LANGUAGE_NAMES, voice.LANGUAGE_NAMES):
+        assert set(names) == set(config.LANGUAGE_CODES)
+    assert {"english", "tamil", "hindi", "telugu", "kannada"} == set(service.Alerts.model_fields)
+
+
 def test_voice_socket_says_when_not_configured(client):
     with client.websocket_connect("/ws/voice") as ws:
         msg = ws.receive_json()

@@ -277,7 +277,7 @@ async def reset():
 
 # ----------------------------------------------------------------------------- language and voice
 class SettingsIn(BaseModel):
-    language: str = Field(..., pattern="^(en|ta|hi)$")
+    language: str = Field(..., pattern="^(" + "|".join(config.LANGUAGE_CODES) + ")$")
 
 
 @app.post("/api/settings")
@@ -465,7 +465,7 @@ def list_alerts():
 
 
 # ----------------------------------------------------------------------------- farmer view and spoken conversation
-LANGS = ("en", "ta", "hi")
+LANGS = config.LANGUAGE_CODES
 
 
 @app.get("/api/farmer")

@@ -44,8 +44,14 @@ elif config.GEMINI_API_KEY:
     os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "FALSE"
 
 MODEL = config.GEMINI_MODEL
+if config.USE_AZURE:
+    from google.adk.models.lite_llm import LiteLlm
+    MODEL = LiteLlm(model=f"azure/{config.AZURE_OPENAI_DEPLOYMENT}", api_key=config.AZURE_OPENAI_API_KEY,
+                    api_base=config.AZURE_OPENAI_ENDPOINT, api_version=config.AZURE_OPENAI_API_VERSION)
+MODEL_NAME = config.GEMINI_MODEL
 CALL_TIMEOUT_S = 120
-LANGUAGES = {"en": "English", "ta": "Tamil (தமிழ், in Tamil script)", "hi": "Hindi (हिन्दी, in Devanagari script)"}
+LANGUAGES = {"en": "English", "ta": "Tamil (தமிழ், in Tamil script)", "hi": "Hindi (हिन्दी, in Devanagari script)",
+             "te": "Telugu (తెలుగు, in Telugu script)", "kn": "Kannada (ಕನ್ನಡ, in Kannada script)"}
 
 
 def _in_language(language: str, structured: bool = False) -> str:
@@ -91,6 +97,8 @@ class Alerts(BaseModel):
     english: Alert
     tamil: Alert
     hindi: Alert
+    telugu: Alert
+    kannada: Alert
 
 
 class FarmerBrief(BaseModel):
@@ -230,13 +238,14 @@ Keep it under 550 words. Use the measured numbers. Under Limitations, list what 
 
 alert_writer = LlmAgent(
     name="reporter_community_alert", model=MODEL, output_schema=Alerts,
-    description="Writes community alerts in English, Tamil and Hindi.",
+    description="Writes community alerts in English, Tamil, Hindi, Telugu and Kannada.",
     instruction="""You write a public water-quality alert for people living near a lake in Tamil Nadu, India, from the
-diagnosis you are given. Write it in English, Tamil (தமிழ்) and Hindi (हिन्दी). Each version has a short title and a body
+diagnosis you are given. Write it in English, Tamil (தமிழ்), Hindi (हिन्दी), Telugu (తెలుగు) and Kannada (ಕನ್ನಡ).
+Each version has a short title and a body
 of two or three short sentences: what was found and where, what people should avoid (for example contact with the water,
 fishing, using it for cattle) and that the pollution control board has been informed. Use everyday words, no jargon and no
 numbers except the place. Match the stated confidence: if it is low or medium, say the cause is suspected, not confirmed.
-The Tamil and Hindi versions must be natural translations in their own scripts, not transliterations.""")
+The Tamil, Hindi, Telugu and Kannada versions must be natural translations in their own scripts, not transliterations.""")
 
 farmer_guide = LlmAgent(
     name="reporter_farmer_brief", model=MODEL, output_schema=FarmerBrief,
@@ -301,7 +310,9 @@ async def run_agent(agent: LlmAgent, text: str, image: bytes | None = None, sess
                 if ch.web and ch.web.uri and all(x["url"] != ch.web.uri for x in sources):
                     sources.append({"title": ch.web.title or ch.web.domain or "source", "url": ch.web.uri})
             if event.is_final_response() and event.content and event.content.parts:
-                final = "".join(p.text for p in event.content.parts if p.text and not getattr(p, "thought", False))
+                texts = [p.text for p in event.content.parts if p.text and not getattr(p, "thought", False)]
+                # Through LiteLLM an answer can arrive as two complete text parts; keep the last one
+                final = (texts[-1] if config.USE_AZURE and texts else "".join(texts))
 
     # Gemini sometimes answers 503 "high demand". Retry that, but only while no tool has run, so a boat
     # command is never sent twice. A 429 (quota used up) is not retried: retries would spend more of it.
@@ -397,7 +408,7 @@ async def diagnose(anomaly: dict, jpeg: bytes | None, simulated_frame: bool = Fa
                 "raw_reply": res["text"][:2000]}
     if body.get("probable_cause") not in CAUSES:
         body["probable_cause"] = str(body.get("probable_cause", "undetermined"))[:60]
-    body.update(visual=visual, visual_error=visual_error, tool_calls=res["tool_calls"], model=MODEL, language=language)
+    body.update(visual=visual, visual_error=visual_error, tool_calls=res["tool_calls"], model=MODEL_NAME, language=language)
     return body
 
 
@@ -427,7 +438,7 @@ async def write_alerts(anomaly: dict, diagnosis: dict) -> dict:
            "headline": diagnosis.get("headline"), "recommended_actions": diagnosis.get("recommended_actions")}
     res = await run_agent(alert_writer, "Write the community alert for this finding.\n" + json.dumps(msg, ensure_ascii=False))
     out = parse_json(res["text"])
-    out["model"] = MODEL
+    out["model"] = MODEL_NAME
     return out
 
 
@@ -442,7 +453,7 @@ async def farmer_brief(facts: dict, language: str = "en") -> dict:
                           + _in_language(language, structured=True))
     out = parse_json(res["text"])
     brief = {"status_line": str(out.get("status_line", "")).strip(), "what_happened": str(out.get("what_happened", "")).strip(),
-             "do_now": [str(x).strip() for x in (out.get("do_now") or []) if str(x).strip()][:3], "model": MODEL, "language": language}
+             "do_now": [str(x).strip() for x in (out.get("do_now") or []) if str(x).strip()][:3], "model": MODEL_NAME, "language": language}
     if not brief["status_line"] or not brief["do_now"]:
         raise ValueError("The model returned an incomplete brief")
     if len(_farmer_cache) > 200:
@@ -456,7 +467,7 @@ transcriber = LlmAgent(
     description="Turns a short voice recording into text.",
     instruction="""You transcribe one short voice recording from a water-quality officer in India.
 Write exactly what was said, in the language and script it was spoken in (for example Tamil in Tamil script, Hindi in
-Devanagari, English in Latin script). Do not translate, answer, summarise or add punctuation that changes meaning.
+Devanagari, Telugu in Telugu script, Kannada in Kannada script, English in Latin script). Do not translate, answer, summarise or add punctuation that changes meaning.
 Reply with the transcript only. If there is no intelligible speech, reply with an empty line.""")
 
 
@@ -470,4 +481,4 @@ async def self_test() -> dict:
     """One tiny call to confirm the key and model work."""
     probe = LlmAgent(name="probe", model=MODEL, instruction="Reply with the single word: ready")
     res = await run_agent(probe, "Are you there?")
-    return {"ok": True, "model": MODEL, "backend": config.GEMINI_BACKEND, "reply": res["text"][:80]}
+    return {"ok": True, "model": MODEL_NAME, "backend": config.GEMINI_BACKEND, "reply": res["text"][:80]}

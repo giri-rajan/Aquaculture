@@ -11,3 +11,4 @@ google-cloud-storage>=2.14
 reportlab>=4.0
 pillow>=10.0
 pytest>=8.0
+litellm>=1.111.0              # optional: LLM_PROVIDER=azure runs the agents on Azure OpenAI
