@@ -7,7 +7,7 @@ services:
     name: aquasentinel
     runtime: docker
     plan: free
-    region: singapore
+    region: oregon             # Gemini API rejects Render Singapore IPs ("User location is not supported")
     branch: hosting/render
     dockerfilePath: ./Aquaculture_Webapp/Dockerfile
     dockerContext: .
