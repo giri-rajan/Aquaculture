@@ -23,3 +23,7 @@ Aquaculture_Webapp/backend/data/reports/
 .DS_Store
 .vscode/
 .idea/
+
+# Local browser-automation output
+.playwright-mcp/
+Sensor_Trust_Paper/training/*.csv

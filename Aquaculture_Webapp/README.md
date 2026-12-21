@@ -23,27 +23,35 @@ Without a key the dashboard still runs: simulator, map, charts, anomaly detectio
 zone health and table-only PDF reports. The agent features say that Gemini is not configured;
 nothing is faked in their place.
 
-Tests: `cd backend && .venv/bin/python -m pytest -q`
+Tests: `cd backend && .venv/bin/python -m pytest -q`. Lint: `uvx ruff check .` from the workspace root.
+CI (`.github/workflows/ci.yml`) runs both test suites, ruff, and the dashboard's lint, type-check and build on every push.
+
+Recorded benchmarks: with the app running, `cd backend && .venv/bin/python scripts/run_benchmarks.py` plays the four
+pollution scenarios and saves `backend/data/benchmarks/latest.json` (and `.md`). The Benchmarks page shows it as the
+last recorded run. It resets the demo's data.
 
 ## Languages, voice and screen sizes
 
-- **Language**: pick English, தமிழ் or हिन्दी from the selector in the header. The choice is remembered in the
-  browser and sent to the backend, so the agents (diagnosis, planner replies, inspector notes) write in it too.
-  `?lang=ta` in the URL opens the app in a language directly. Strings live in `frontend/src/i18n.tsx`;
-  to add a language, add one dictionary there and its name in `LANGUAGES` in `backend/aquasentinel/agents/service.py`.
+- **Language**: pick English, தமிழ், हिन्दी, తెలుగు or ಕನ್ನಡ from the selector in the header. The choice is remembered
+  in the browser and sent to the backend, so the agents (diagnosis, planner replies, inspector notes) write in it too.
+  `?lang=ta` (or `hi`, `te`, `kn`) in the URL opens the app in a language directly. English, Tamil and Hindi strings live
+  in `frontend/src/i18n.tsx`, Telugu and Kannada in `frontend/src/locales/`. To add a language: add its dictionary and
+  an entry in `LANGS` there, its code in `LANGUAGE_CODES` in `backend/aquasentinel/config.py`, and its name in
+  `LANGUAGES` (`agents/service.py`) and `LANGUAGE_NAMES` (`agents/edge.py`, `agents/voice.py`). A test checks the
+  backend lists agree.
 - **Typing in any language**: mission requests and Ask the Lake questions go to Gemini as written.
   Ask the Lake answers in the language of the question.
 - **Voice**: the microphone button beside the mission box and the Ask the Lake box. Chrome, Edge and Safari use
   the browser's speech recogniser in the selected language. Other browsers record a short clip that Gemini
   transcribes (`POST /api/transcribe`, needs the key). The microphone works only on https or localhost.
-- **Still English**: the PDF report (the PDF library cannot shape Tamil or Devanagari), the fish-health model's
+- **Still English**: the PDF report (the PDF library cannot shape Indic scripts), the fish-health model's
   advice on the Zone health page (it comes from `../Aquaculture_Model`; the farmer view rewords it in the chosen language),
   tool-call details and backend error messages.
   A stored diagnosis stays in the language it was written in; use "Diagnose again" after switching.
 - **Phones and tablets**: one column with a bottom tab bar on phones, two columns from 1024 px. To open it on a
   device on the same Wi-Fi: `HOST=0.0.0.0 ./run.sh` (trusted networks only; there is no login).
 
-The Tamil and Hindi interface text was machine-written. Have a native speaker review it before public use.
+The Tamil, Hindi, Telugu and Kannada interface text was machine-written. Have a native speaker review it before public use.
 
 ## What is where
 
@@ -56,6 +64,8 @@ The Tamil and Hindi interface text was machine-written. Have a native speaker re
 | `backend/aquasentinel/zone_health.py` | Calls the fish-health model in `../Aquaculture_Model` |
 | `backend/aquasentinel/agents/` | ADK agents (`service.py`) and their tools (`tools.py`) |
 | `backend/aquasentinel/reports.py` | PDF report |
+| `backend/aquasentinel/cloud.py` | Optional Firestore + Cloud Storage persistence (findings, frames, PDFs) |
+| `backend/scripts/run_benchmarks.py` | Records a benchmark run against the simulator's hidden truth |
 | `backend/data/lake.geojson` | Lake outline, inlets, outfalls, dock (demo outline; replace with a real one) |
 | `backend/data/cpcb_criteria.json` | CPCB Designated Best Use classes used for grounding |
 | `frontend/src/` | React dashboard (Vite, TypeScript, Tailwind, Leaflet) |
@@ -81,7 +91,7 @@ Built with Google's Agent Development Kit. These use `GEMINI_MODEL` from `.env`.
 | Planner | Request → waypoint route; decides how to react to an anomaly | lake map, transect builder, `push_waypoints`, `start_plume_trace` |
 | Visual inspector | Camera frame → bloom, foam, oil sheen, waste, outfall | image only |
 | Diagnostician | Sensors + image + CPCB + zone health → probable cause with evidence | stats, readings, baseline, CPCB, zone health |
-| Reporter | Ask the Lake answers, report narrative, alerts in English, Tamil, Hindi, and the farmer brief | stats, period comparison, anomalies, diagnoses, CPCB, zone health |
+| Reporter | Ask the Lake answers, report narrative, alerts in English, Tamil, Hindi, Telugu and Kannada, and the farmer brief | stats, period comparison, anomalies, diagnoses, CPCB, zone health |
 
 Two optional features use their own model on the same key:
 
@@ -144,7 +154,16 @@ process memory and on local disk. Firebase Hosting can serve `frontend/dist` ins
 `VITE_BACKEND_URL=<Cloud Run URL>` and with `ALLOWED_ORIGINS` set on the backend; Hosting rewrites
 do not carry WebSockets, so the dashboard connects to Cloud Run directly.
 
-Not built yet from the deck's architecture: Pub/Sub, BigQuery, Firestore, Firebase Auth, and
+`deploy.sh` turns on Firestore and a Cloud Storage bucket: findings (anomalies, diagnoses, missions, reports,
+alerts) are copied to Firestore and restored when a new container starts, and camera frames and PDFs go to the
+bucket. Raw readings and the simulator's live state still start fresh. `VERTEX=1 ./deploy.sh ...` runs the ADK agents
+on Vertex AI with the service account.
+
+Ask the Lake can ground general questions (regulations, fish care) with Google Search through a separate
+`web_researcher` agent, with the source links Google returns. It needs Search quota on the key; without it the
+answer comes from the lake data alone and says so. `GROUNDING=false` turns it off.
+
+Not built yet from the deck's architecture: Pub/Sub, BigQuery, Firebase Auth, and
 sending alerts by FCM or SMS. There are no user accounts: one shared password (`APP_PASSWORD`) guards a public deployment, and
 `run.sh` binds to localhost because the gate is off when no password is set.
 

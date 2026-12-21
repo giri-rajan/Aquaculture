@@ -1,0 +1,428 @@
+{
+  "Aquaculture_Model/app/__init__.py": {
+    "mtime": 1791959649.1520817,
+    "seen": 1794407341.659617,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "Aquaculture_Model/app/explain.py": {
+    "mtime": 1791959649.1523485,
+    "seen": 1794407341.659619,
+    "ast_hash": "0fb311eeea09b466e0a20c835afce3b7",
+    "semantic_hash": "0fb311eeea09b466e0a20c835afce3b7"
+  },
+  "Aquaculture_Model/app/features.py": {
+    "mtime": 1791959649.1525576,
+    "seen": 1794407341.6596212,
+    "ast_hash": "b6730a8d84b2086693c4b21449d2dd45",
+    "semantic_hash": "b6730a8d84b2086693c4b21449d2dd45"
+  },
+  "Aquaculture_Model/app/logging_config.py": {
+    "mtime": 1791959649.1527014,
+    "seen": 1794407341.659622,
+    "ast_hash": "333abc862c10f6ea4ce3bdf375645ca3",
+    "semantic_hash": "333abc862c10f6ea4ce3bdf375645ca3"
+  },
+  "Aquaculture_Model/app/main.py": {
+    "mtime": 1791959649.1529753,
+    "seen": 1794407341.6596239,
+    "ast_hash": "3d68088f31aeca3e7b4e7db9dc6ec7bb",
+    "semantic_hash": "3d68088f31aeca3e7b4e7db9dc6ec7bb"
+  },
+  "Aquaculture_Model/tests/test_api.py": {
+    "mtime": 1791959649.157498,
+    "seen": 1794407341.659625,
+    "ast_hash": "e1b2b06974c61f389f721ea4f05312a6",
+    "semantic_hash": "e1b2b06974c61f389f721ea4f05312a6"
+  },
+  "Aquaculture_Model/training/benchmark.py": {
+    "mtime": 1791959649.1695902,
+    "seen": 1794407341.659627,
+    "ast_hash": "8388f1ded39b0b0b33ec0b0d64e386a6",
+    "semantic_hash": "8388f1ded39b0b0b33ec0b0d64e386a6"
+  },
+  "Aquaculture_Model/training/generate_aquaculture_dataset.py": {
+    "mtime": 1791959649.1709557,
+    "seen": 1794407341.659628,
+    "ast_hash": "cd6c861c10e4c39b07c4357579c5a8d7",
+    "semantic_hash": "cd6c861c10e4c39b07c4357579c5a8d7"
+  },
+  "Aquaculture_Model/training/train_final.py": {
+    "mtime": 1791959649.1714864,
+    "seen": 1794407341.659629,
+    "ast_hash": "e04160e7b70d8024532c9b12009f9dea",
+    "semantic_hash": "e04160e7b70d8024532c9b12009f9dea"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/__init__.py": {
+    "mtime": 1791959649.1723468,
+    "seen": 1794407341.659631,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/agents/__init__.py": {
+    "mtime": 1791959649.1724403,
+    "seen": 1794407341.6596322,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": "d41d8cd98f00b204e9800998ecf8427e"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/agents/edge.py": {
+    "mtime": 1794396861.7097077,
+    "seen": 1794407341.659633,
+    "ast_hash": "bbd6999442b78387c2a21306a43a9d9b",
+    "semantic_hash": "bbd6999442b78387c2a21306a43a9d9b"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/agents/service.py": {
+    "mtime": 1794396861.7099564,
+    "seen": 1794407341.6596348,
+    "ast_hash": "21fce345ffe0fe934f1328cb4375a822",
+    "semantic_hash": "21fce345ffe0fe934f1328cb4375a822"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/agents/tools.py": {
+    "mtime": 1791959649.1737971,
+    "seen": 1794407341.659636,
+    "ast_hash": "7d8c7871a191fe4e62d294ab9a2c6c21",
+    "semantic_hash": "7d8c7871a191fe4e62d294ab9a2c6c21"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/agents/voice.py": {
+    "mtime": 1794396861.710154,
+    "seen": 1794407341.659638,
+    "ast_hash": "89f3d5efbdaf94aaab7b150a045d8df8",
+    "semantic_hash": "89f3d5efbdaf94aaab7b150a045d8df8"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/anomaly.py": {
+    "mtime": 1791959649.1740148,
+    "seen": 1794407341.6596391,
+    "ast_hash": "8a4e2e0c11f31e34b5f798ab58a8f271",
+    "semantic_hash": "8a4e2e0c11f31e34b5f798ab58a8f271"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/auth.py": {
+    "mtime": 1791972663.747852,
+    "seen": 1794407341.65964,
+    "ast_hash": "67030400b26b44bc0ee2e184e88c3c29",
+    "semantic_hash": "67030400b26b44bc0ee2e184e88c3c29"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/camera.py": {
+    "mtime": 1791959649.1742246,
+    "seen": 1794407341.6596422,
+    "ast_hash": "948719fd94bc724cdde6091d401a8dc4",
+    "semantic_hash": "948719fd94bc724cdde6091d401a8dc4"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/config.py": {
+    "mtime": 1794396861.7103915,
+    "seen": 1794407341.659643,
+    "ast_hash": "384317a3a22adf223152e0fbe4d2982e",
+    "semantic_hash": "384317a3a22adf223152e0fbe4d2982e"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/cpcb.py": {
+    "mtime": 1791959649.1745005,
+    "seen": 1794407341.659644,
+    "ast_hash": "10a0d459116bdff6503540793abb1e48",
+    "semantic_hash": "10a0d459116bdff6503540793abb1e48"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/geo.py": {
+    "mtime": 1791959649.1746922,
+    "seen": 1794407341.659646,
+    "ast_hash": "97c325730fc7e313967ceba11c3940e8",
+    "semantic_hash": "97c325730fc7e313967ceba11c3940e8"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/hub.py": {
+    "mtime": 1794396861.7107303,
+    "seen": 1794407341.659647,
+    "ast_hash": "3c747f44a679a0bfc3a1beab54a6eab0",
+    "semantic_hash": "3c747f44a679a0bfc3a1beab54a6eab0"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/main.py": {
+    "mtime": 1794396861.7110949,
+    "seen": 1794407341.659648,
+    "ast_hash": "93a6753b9f18fad2c9e1f6d80c82b9f8",
+    "semantic_hash": "93a6753b9f18fad2c9e1f6d80c82b9f8"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/reports.py": {
+    "mtime": 1791959649.1764388,
+    "seen": 1794407341.65965,
+    "ast_hash": "6069ceafc5f93635bf70f74b32322f51",
+    "semantic_hash": "6069ceafc5f93635bf70f74b32322f51"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/runtime.py": {
+    "mtime": 1791959649.1765645,
+    "seen": 1794407341.659651,
+    "ast_hash": "d7495d6822caf28981e7118e27982f5b",
+    "semantic_hash": "d7495d6822caf28981e7118e27982f5b"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/simulator.py": {
+    "mtime": 1791959649.1770337,
+    "seen": 1794407341.6596532,
+    "ast_hash": "c48a9f3e7668abf02b354f03fc51d9b9",
+    "semantic_hash": "c48a9f3e7668abf02b354f03fc51d9b9"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/store.py": {
+    "mtime": 1794396861.7113373,
+    "seen": 1794407341.659654,
+    "ast_hash": "2b83432b0668f74b925017f8a91be134",
+    "semantic_hash": "2b83432b0668f74b925017f8a91be134"
+  },
+  "Aquaculture_Webapp/backend/aquasentinel/zone_health.py": {
+    "mtime": 1791959649.1785107,
+    "seen": 1794407341.6596549,
+    "ast_hash": "d6f4d65608bced5c5b782c5f513f1815",
+    "semantic_hash": "d6f4d65608bced5c5b782c5f513f1815"
+  },
+  "Aquaculture_Webapp/backend/data/cpcb_criteria.json": {
+    "mtime": 1791959649.1786454,
+    "seen": 1794407341.659656,
+    "ast_hash": "2faa60b26a0d8c0c0bbaa19f175ed1e1",
+    "semantic_hash": "2faa60b26a0d8c0c0bbaa19f175ed1e1"
+  },
+  "Aquaculture_Webapp/backend/tests/conftest.py": {
+    "mtime": 1791959649.1792307,
+    "seen": 1794407341.659658,
+    "ast_hash": "fcf76b7165dfaa65b8520e56a207fb32",
+    "semantic_hash": "fcf76b7165dfaa65b8520e56a207fb32"
+  },
+  "Aquaculture_Webapp/backend/tests/test_api_and_agents.py": {
+    "mtime": 1791959649.1794107,
+    "seen": 1794407341.659659,
+    "ast_hash": "6e1461204449a23bf25ad5b6cbbcb99b",
+    "semantic_hash": "6e1461204449a23bf25ad5b6cbbcb99b"
+  },
+  "Aquaculture_Webapp/backend/tests/test_auth.py": {
+    "mtime": 1791972676.4566507,
+    "seen": 1794407341.65966,
+    "ast_hash": "0d685cd4174b4a52cb2d359d731a874e",
+    "semantic_hash": "0d685cd4174b4a52cb2d359d731a874e"
+  },
+  "Aquaculture_Webapp/backend/tests/test_core.py": {
+    "mtime": 1791959649.1795936,
+    "seen": 1794407341.659662,
+    "ast_hash": "d2158cfc1e15d45d5b8930ca9b5e8f99",
+    "semantic_hash": "d2158cfc1e15d45d5b8930ca9b5e8f99"
+  },
+  "Aquaculture_Webapp/backend/tests/test_farmer_edge_impact.py": {
+    "mtime": 1794396861.7115676,
+    "seen": 1794407341.6596632,
+    "ast_hash": "40a50b106c1c6d61251468b4665c14aa",
+    "semantic_hash": "40a50b106c1c6d61251468b4665c14aa"
+  },
+  "Aquaculture_Webapp/firebase.json": {
+    "mtime": 1791959649.6318443,
+    "seen": 1794407341.659664,
+    "ast_hash": "d882713e7ed61beeb119a4f9a0cc7f72",
+    "semantic_hash": "d882713e7ed61beeb119a4f9a0cc7f72"
+  },
+  "Aquaculture_Webapp/frontend/.oxlintrc.json": {
+    "mtime": 1791959649.6329858,
+    "seen": 1794407341.6596658,
+    "ast_hash": "029f4905006c1fffd96bc863e2d98d3e",
+    "semantic_hash": "029f4905006c1fffd96bc863e2d98d3e"
+  },
+  "Aquaculture_Webapp/frontend/package.json": {
+    "mtime": 1791959649.6358485,
+    "seen": 1794407341.659667,
+    "ast_hash": "210c9193cf626a865005a762f6517aec",
+    "semantic_hash": "210c9193cf626a865005a762f6517aec"
+  },
+  "Aquaculture_Webapp/frontend/src/App.tsx": {
+    "mtime": 1794396861.711847,
+    "seen": 1794407341.659668,
+    "ast_hash": "0b15d3f1f694054e9b4a3e73c8c43fbe",
+    "semantic_hash": "0b15d3f1f694054e9b4a3e73c8c43fbe"
+  },
+  "Aquaculture_Webapp/frontend/src/api.ts": {
+    "mtime": 1791959649.637063,
+    "seen": 1794407341.659669,
+    "ast_hash": "8f95464d9d7271f15178e9de9b2e2923",
+    "semantic_hash": "8f95464d9d7271f15178e9de9b2e2923"
+  },
+  "Aquaculture_Webapp/frontend/src/components/LakeMap.tsx": {
+    "mtime": 1791959649.6375215,
+    "seen": 1794407341.659671,
+    "ast_hash": "9d0c8fea24f8182ee234539222099954",
+    "semantic_hash": "9d0c8fea24f8182ee234539222099954"
+  },
+  "Aquaculture_Webapp/frontend/src/components/LineChart.tsx": {
+    "mtime": 1791959649.63792,
+    "seen": 1794407341.659672,
+    "ast_hash": "3f8bd531136fef91d6d2fbb7e09dd82c",
+    "semantic_hash": "3f8bd531136fef91d6d2fbb7e09dd82c"
+  },
+  "Aquaculture_Webapp/frontend/src/components/LiveVoice.tsx": {
+    "mtime": 1794396861.7120857,
+    "seen": 1794407341.659673,
+    "ast_hash": "81a5727e256f56ea6fd0a9e838703f0b",
+    "semantic_hash": "81a5727e256f56ea6fd0a9e838703f0b"
+  },
+  "Aquaculture_Webapp/frontend/src/components/VoiceButton.tsx": {
+    "mtime": 1791959649.63829,
+    "seen": 1794407341.659675,
+    "ast_hash": "040fefffbde26c6222c0a3691a69024b",
+    "semantic_hash": "040fefffbde26c6222c0a3691a69024b"
+  },
+  "Aquaculture_Webapp/frontend/src/components/ui.tsx": {
+    "mtime": 1794396861.7122972,
+    "seen": 1794407341.6596758,
+    "ast_hash": "1e74bbb7c51acfca8bcb9370a3706501",
+    "semantic_hash": "1e74bbb7c51acfca8bcb9370a3706501"
+  },
+  "Aquaculture_Webapp/frontend/src/i18n.tsx": {
+    "mtime": 1794396861.7130065,
+    "seen": 1794407341.659677,
+    "ast_hash": "3bf579bf3b07f14ad522384eaf413cb1",
+    "semantic_hash": "3bf579bf3b07f14ad522384eaf413cb1"
+  },
+  "Aquaculture_Webapp/frontend/src/main.tsx": {
+    "mtime": 1791959649.6417046,
+    "seen": 1794407341.659679,
+    "ast_hash": "561ca357c773acaa704e9582851ec0e0",
+    "semantic_hash": "561ca357c773acaa704e9582851ec0e0"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Ask.tsx": {
+    "mtime": 1794396861.7135706,
+    "seen": 1794407341.65968,
+    "ast_hash": "093b6e20def86165bcf877ef4330003e",
+    "semantic_hash": "093b6e20def86165bcf877ef4330003e"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Benchmarks.tsx": {
+    "mtime": 1791959649.6425521,
+    "seen": 1794407341.659682,
+    "ast_hash": "0b6e315f4851f543e0b710ef232744a7",
+    "semantic_hash": "0b6e315f4851f543e0b710ef232744a7"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Farmer.tsx": {
+    "mtime": 1794396861.7138412,
+    "seen": 1794407341.6596842,
+    "ast_hash": "478d9df396c054ec6bae57fa7e95f5a4",
+    "semantic_hash": "478d9df396c054ec6bae57fa7e95f5a4"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Impact.tsx": {
+    "mtime": 1794396861.7140777,
+    "seen": 1794407341.6596851,
+    "ast_hash": "11bd7b2240f05ccf2fe981855185a068",
+    "semantic_hash": "11bd7b2240f05ccf2fe981855185a068"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Live.tsx": {
+    "mtime": 1794396861.7144213,
+    "seen": 1794407341.6596859,
+    "ast_hash": "53c1262654ddfd7de9f26d32ed8cd95c",
+    "semantic_hash": "53c1262654ddfd7de9f26d32ed8cd95c"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Reports.tsx": {
+    "mtime": 1791959649.6442058,
+    "seen": 1794407341.659688,
+    "ast_hash": "36f81940653578b1f60748357140fa1c",
+    "semantic_hash": "36f81940653578b1f60748357140fa1c"
+  },
+  "Aquaculture_Webapp/frontend/src/pages/Zones.tsx": {
+    "mtime": 1794396861.7146175,
+    "seen": 1794407341.659689,
+    "ast_hash": "3f8d38b10eca1163d90084866e04b659",
+    "semantic_hash": "3f8d38b10eca1163d90084866e04b659"
+  },
+  "Aquaculture_Webapp/frontend/src/store.tsx": {
+    "mtime": 1791959649.6450558,
+    "seen": 1794407341.65969,
+    "ast_hash": "c9ce6626219206b654b55747cab9fb41",
+    "semantic_hash": "c9ce6626219206b654b55747cab9fb41"
+  },
+  "Aquaculture_Webapp/frontend/src/text.ts": {
+    "mtime": 1794396861.714838,
+    "seen": 1794407341.659692,
+    "ast_hash": "357e0b6cef9ab45cd7f7c5763be87cdc",
+    "semantic_hash": "357e0b6cef9ab45cd7f7c5763be87cdc"
+  },
+  "Aquaculture_Webapp/frontend/src/types.ts": {
+    "mtime": 1794396861.715075,
+    "seen": 1794407341.659693,
+    "ast_hash": "8c42d43252581376f7daf31ec57bdbd9",
+    "semantic_hash": "8c42d43252581376f7daf31ec57bdbd9"
+  },
+  "Aquaculture_Webapp/frontend/tsconfig.app.json": {
+    "mtime": 1791959649.6466658,
+    "seen": 1794407341.6596942,
+    "ast_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a",
+    "semantic_hash": "5f2dafd737dea8a4ddcbb10f5113ac5a"
+  },
+  "Aquaculture_Webapp/frontend/tsconfig.json": {
+    "mtime": 1791959649.64747,
+    "seen": 1794407341.6596951,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": "a3d39fa780ebff65444de257f291ce6c"
+  },
+  "Aquaculture_Webapp/frontend/tsconfig.node.json": {
+    "mtime": 1791959649.6479774,
+    "seen": 1794407341.6596968,
+    "ast_hash": "f9cb81ddcea69ffdab672fc8c48dca66",
+    "semantic_hash": "f9cb81ddcea69ffdab672fc8c48dca66"
+  },
+  "Aquaculture_Webapp/frontend/vite.config.ts": {
+    "mtime": 1791959649.6484065,
+    "seen": 1794407341.659699,
+    "ast_hash": "5a700bd9133012988d690b7163e88bcf",
+    "semantic_hash": "5a700bd9133012988d690b7163e88bcf"
+  },
+  "Aquaculture_Webapp/run.sh": {
+    "mtime": 1791959649.6488118,
+    "seen": 1794407341.6597,
+    "ast_hash": "773f522813f2681cadf3a5e4ee388608",
+    "semantic_hash": "773f522813f2681cadf3a5e4ee388608"
+  },
+  "cloudbuild.yaml": {
+    "mtime": 1791972710.0512168,
+    "seen": 1794407341.659701,
+    "ast_hash": "cadb14c95430221d9b7979d592a71a3e",
+    "semantic_hash": "cadb14c95430221d9b7979d592a71a3e"
+  },
+  "deploy.sh": {
+    "mtime": 1794396861.7155147,
+    "seen": 1794407341.659703,
+    "ast_hash": "0c064e01a23eb9595d5dbdce59a0f45f",
+    "semantic_hash": "0c064e01a23eb9595d5dbdce59a0f45f"
+  },
+  "Aquaculture_Model/README.md": {
+    "mtime": 1791959649.1520455,
+    "seen": 1794407341.659704,
+    "ast_hash": "f3300bdb3cd1aea8b67c58c7aee77348",
+    "semantic_hash": "f3300bdb3cd1aea8b67c58c7aee77348"
+  },
+  "Aquaculture_Model/requirements-train.txt": {
+    "mtime": 1791959649.1566498,
+    "seen": 1794407341.6597052,
+    "ast_hash": "3be782ee174fd8b7dba4d3616514c379",
+    "semantic_hash": "3be782ee174fd8b7dba4d3616514c379"
+  },
+  "Aquaculture_Model/requirements.txt": {
+    "mtime": 1791959649.156853,
+    "seen": 1794407341.659706,
+    "ast_hash": "298b5cf24d2278808b34ad89bf8eb479",
+    "semantic_hash": "298b5cf24d2278808b34ad89bf8eb479"
+  },
+  "Aquaculture_Webapp/README.md": {
+    "mtime": 1794396861.7094471,
+    "seen": 1794407341.659708,
+    "ast_hash": "e310d5e075a24fbdda7a16a77bbd34fe",
+    "semantic_hash": "e310d5e075a24fbdda7a16a77bbd34fe"
+  },
+  "Aquaculture_Webapp/backend/requirements.txt": {
+    "mtime": 1791959649.1790993,
+    "seen": 1794407341.659709,
+    "ast_hash": "475b270de50de7d6ee4ebb51a1eb6c5f",
+    "semantic_hash": "475b270de50de7d6ee4ebb51a1eb6c5f"
+  },
+  "Aquaculture_Webapp/docs/demo-video-plan.md": {
+    "mtime": 1791959649.6303682,
+    "seen": 1794407341.65971,
+    "ast_hash": "981507236532436b4f173c3eabd1d4c8",
+    "semantic_hash": "981507236532436b4f173c3eabd1d4c8"
+  },
+  "Aquaculture_Webapp/frontend/index.html": {
+    "mtime": 1791959649.6334093,
+    "seen": 1794407341.659712,
+    "ast_hash": "bd9e305f5cfaaf912f5040deb9ddeb40",
+    "semantic_hash": "bd9e305f5cfaaf912f5040deb9ddeb40"
+  },
+  "DESIGN.md": {
+    "mtime": 1794396861.7153444,
+    "seen": 1794407341.659713,
+    "ast_hash": "a567143d28214181ad4bb4f54c9d9349",
+    "semantic_hash": "a567143d28214181ad4bb4f54c9d9349"
+  }
+}

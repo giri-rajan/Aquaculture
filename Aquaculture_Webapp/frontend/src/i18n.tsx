@@ -1,11 +1,15 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { api } from './api'
+import { kn } from './locales/kn'
+import { te } from './locales/te'
 
 /** UI languages. `speech` is the locale given to the browser's speech recogniser. */
 export const LANGS = [
   { code: 'en', name: 'English', speech: 'en-IN' },
   { code: 'ta', name: 'தமிழ்', speech: 'ta-IN' },
   { code: 'hi', name: 'हिन्दी', speech: 'hi-IN' },
+  { code: 'te', name: 'తెలుగు', speech: 'te-IN' },
+  { code: 'kn', name: 'ಕನ್ನಡ', speech: 'kn-IN' },
 ] as const
 export type Lang = (typeof LANGS)[number]['code']
 
@@ -135,7 +139,7 @@ const en = {
   'rep.narrative': 'Gemini narrative', 'rep.generate': 'Generate report', 'rep.off': 'so reports contain the data tables only, with no written narrative.',
   'rep.none': 'No reports yet.', 'rep.ai': 'tables + Gemini narrative', 'rep.tables': 'tables only', 'rep.pdf': 'PDF',
   'al.title': 'Community alerts',
-  'al.intro': 'An alert for nearby residents in English, Tamil and Hindi, written by Gemini from an anomaly’s diagnosis. Copy the text into your SMS or messaging channel; this app does not send messages itself. Have a native speaker check the Tamil and Hindi before sending.',
+  'al.intro': 'An alert for nearby residents in English, Tamil, Hindi, Telugu and Kannada, written by Gemini from an anomaly’s diagnosis. Copy the text into your SMS or messaging channel; this app does not send messages itself. Have a native speaker check each translation before sending.',
   'al.off': 'so alerts cannot be written.',
   'al.noDiag': 'No diagnosed anomaly yet. An alert is written from a diagnosis, so trigger a scenario on the Live page and wait for the diagnosis.',
   'al.choose': 'Choose an anomaly…', 'al.write': 'Write alerts', 'al.copy': 'Copy', 'al.copied': 'Copied', 'al.anomaly': 'Anomaly',
@@ -160,6 +164,14 @@ const en = {
   'b.vRun': 'Run on 8 frames', 'b.vNeeds': 'Needs Gemini to be configured.', 'b.frame': 'Frame {n}', 'b.clean': 'clean water', 'b.drawn': 'drawn: {x}',
   'b.reported': 'reported: {x}', 'b.nothing': 'nothing', 'b.labels': '{a}/{b} labels', 'b.failed': 'failed: {e}',
   'b.vNote': 'Frames are procedurally drawn stand-ins, so this measures the pipeline, not accuracy on real lake photos.',
+  'rec.title': 'Last recorded run', 'rec.intro': 'Saved by scripts/run_benchmarks.py on {when}: {n} pollution scenarios, boat speed ×{speed}, model {model}. Measured against the simulator\'s hidden truth, not field results.',
+  'rec.none': 'No run recorded yet. To record one: cd backend && .venv/bin/python scripts/run_benchmarks.py',
+  'rec.sum': '{traced} plumes traced to their source: median error {med} m, worst {max} m. Detection precision {p}, recall {r}. Visual inspector {v}.',
+  'rec.sc': 'Scenario', 'rec.traced': 'Traced', 'rec.err': 'Source error', 'rec.lat': 'Latency p50 / p95', 'rec.p': 'Precision', 'rec.r': 'Recall', 'rec.yes': 'Yes', 'rec.no': 'No',
+  'map.aria': 'Lake map: boat route, readings and pollution sources', 'map.sumBoat': 'Boat: zone {z}, {mode}.', 'map.sumAnom': 'Open anomaly #{id} in zone {z}.',
+  'map.sumSrc': 'Anomaly #{id}: source traced near {p}.', 'map.sumNone': 'No open anomalies.', 'map.sumZone': 'Zone {z}: {s}.',
+  'far.oxy': 'Oxygen measured by the boat: {lvl} ({v} mg/L)', 'far.oxy.very_low': 'very low', 'far.oxy.low': 'low', 'far.oxy.ok': 'normal',
+  'far.oxy.very_high': 'very high (algae)', 'far.nitRaised': 'Nitrate above the lake\'s usual level',
   // hackathon additions: impact page, farmer view, first alert, live voice, fish-health factor names
   "nav.impact": "Impact", "nav.impact.s": "Impact", "hdr.sections": "Sections", "hdr.view": "View", "view.officer": "Officer", "view.farmer": "Farmer", "live.stTracing": "Tracing a pollution plume in the {zone} zone",
   "live.stAnomaly": "Anomaly detected in the {zone} zone", "live.stZone": "Fish at risk in the {zone} zone: {s}", "live.stOk": "All zones healthy, no anomaly",
@@ -311,7 +323,7 @@ const ta: Record<Key, string> = {
   'rep.narrative': 'Gemini விளக்கம்', 'rep.generate': 'அறிக்கை உருவாக்கு', 'rep.off': 'அதனால் அறிக்கைகளில் தரவு அட்டவணைகள் மட்டுமே இருக்கும்; எழுத்து விளக்கம் இருக்காது.',
   'rep.none': 'இன்னும் அறிக்கைகள் இல்லை.', 'rep.ai': 'அட்டவணைகள் + Gemini விளக்கம்', 'rep.tables': 'அட்டவணைகள் மட்டும்', 'rep.pdf': 'PDF',
   'al.title': 'சமூக எச்சரிக்கைகள்',
-  'al.intro': 'முரண்பாட்டின் நோயறிதலிலிருந்து Gemini எழுதும், அருகில் வசிப்போருக்கான எச்சரிக்கை; ஆங்கிலம், தமிழ், இந்தி ஆகிய மொழிகளில். உரையை நகலெடுத்து உங்கள் SMS அல்லது செய்திச் சேவையில் ஒட்டவும்; இந்தச் செயலி தானாகச் செய்திகளை அனுப்பாது. அனுப்பும் முன் தமிழ், இந்தி உரைகளைத் தாய்மொழியாளர் ஒருவர் சரிபார்க்கட்டும்.',
+  'al.intro': 'முரண்பாட்டின் நோயறிதலிலிருந்து Gemini எழுதும், அருகில் வசிப்போருக்கான எச்சரிக்கை; ஆங்கிலம், தமிழ், இந்தி, தெலுங்கு, கன்னடம் ஆகிய மொழிகளில். உரையை நகலெடுத்து உங்கள் SMS அல்லது செய்திச் சேவையில் ஒட்டவும்; இந்தச் செயலி தானாகச் செய்திகளை அனுப்பாது. அனுப்பும் முன் ஒவ்வொரு மொழிபெயர்ப்பையும் அந்த மொழியின் தாய்மொழியாளர் ஒருவர் சரிபார்க்கட்டும்.',
   'al.off': 'அதனால் எச்சரிக்கைகளை எழுத முடியாது.',
   'al.noDiag': 'நோயறிதல் பெற்ற முரண்பாடு இன்னும் இல்லை. எச்சரிக்கை நோயறிதலிலிருந்து எழுதப்படுவதால், நேரடிப் பக்கத்தில் ஒரு நிகழ்வைத் தொடங்கி நோயறிதலுக்காகக் காத்திருக்கவும்.',
   'al.choose': 'முரண்பாட்டைத் தேர்ந்தெடுக்கவும்…', 'al.write': 'எச்சரிக்கைகளை எழுது', 'al.copy': 'நகலெடு', 'al.copied': 'நகலெடுக்கப்பட்டது', 'al.anomaly': 'முரண்பாடு',
@@ -335,6 +347,14 @@ const ta: Record<Key, string> = {
   'b.vRun': '8 படங்களில் இயக்கு', 'b.vNeeds': 'Gemini அமைக்கப்பட வேண்டும்.', 'b.frame': 'படம் {n}', 'b.clean': 'தூய நீர்', 'b.drawn': 'வரைந்தது: {x}',
   'b.reported': 'கண்டது: {x}', 'b.nothing': 'எதுவுமில்லை', 'b.labels': '{a}/{b} குறிச்சொற்கள்', 'b.failed': 'தோல்வி: {e}',
   'b.vNote': 'படங்கள் நிரலால் வரையப்பட்ட மாதிரிகள்; எனவே இது அமைப்பின் செயல்பாட்டையே அளக்கிறது, உண்மையான ஏரிப் புகைப்படங்களில் துல்லியத்தை அல்ல.',
+  'rec.title': 'கடைசியாகப் பதிவுசெய்த அளவீடு', 'rec.intro': '{when} அன்று scripts/run_benchmarks.py சேமித்தது: {n} மாசு நிகழ்வுகள், படகு வேகம் ×{speed}, மாதிரி {model}. உருவகப்படுத்தியின் மறைந்த உண்மையுடன் ஒப்பிட்டது; களச் சோதனை முடிவுகள் அல்ல.',
+  'rec.none': 'இன்னும் அளவீடு பதிவாகவில்லை. பதிவுசெய்ய: cd backend && .venv/bin/python scripts/run_benchmarks.py',
+  'rec.sum': '{traced} மாசுப் பரவல்கள் மூலத்துக்குத் தடமறியப்பட்டன: நடுநிலைப் பிழை {med} மீ, அதிகபட்சம் {max} மீ. கண்டறிதல் துல்லியம் {p}, மீட்பு {r}. காட்சி ஆய்வாளர் {v}.',
+  'rec.sc': 'நிகழ்வு', 'rec.traced': 'தடமறிந்தது', 'rec.err': 'மூலப் பிழை', 'rec.lat': 'தாமதம் p50 / p95', 'rec.p': 'துல்லியம்', 'rec.r': 'மீட்பு', 'rec.yes': 'ஆம்', 'rec.no': 'இல்லை',
+  'map.aria': 'ஏரி வரைபடம்: படகுப் பாதை, அளவீடுகள், மாசு மூலங்கள்', 'map.sumBoat': 'படகு: மண்டலம் {z}, {mode}.', 'map.sumAnom': 'திறந்த முரண்பாடு #{id}, மண்டலம் {z}.',
+  'map.sumSrc': 'முரண்பாடு #{id}: மூலம் {p} அருகே தடமறியப்பட்டது.', 'map.sumNone': 'திறந்த முரண்பாடுகள் இல்லை.', 'map.sumZone': 'மண்டலம் {z}: {s}.',
+  'far.oxy': 'படகு அளந்த ஆக்சிஜன்: {lvl} ({v} mg/L)', 'far.oxy.very_low': 'மிகக் குறைவு', 'far.oxy.low': 'குறைவு', 'far.oxy.ok': 'இயல்பு',
+  'far.oxy.very_high': 'மிக அதிகம் (பாசி)', 'far.nitRaised': 'நைட்ரேட் ஏரியின் வழக்கமான அளவை விட அதிகம்',
   // hackathon additions: impact page, farmer view, first alert, live voice, fish-health factor names
   "nav.impact": "பயன்", "nav.impact.s": "பயன்", "hdr.sections": "பிரிவுகள்", "hdr.view": "பார்வை", "view.officer": "அலுவலர்", "view.farmer": "மீன் வளர்ப்போர்",
   "live.stTracing": "{zone} பகுதியில் மாசைப் பின்தொடர்கிறது", "live.stAnomaly": "{zone} பகுதியில் முரண்பாடு கண்டறியப்பட்டது", "live.stZone": "{zone} பகுதியில் மீன்களுக்கு ஆபத்து: {s}",
@@ -486,7 +506,7 @@ const hi: Record<Key, string> = {
   'rep.narrative': 'Gemini विवरण', 'rep.generate': 'रिपोर्ट बनाएँ', 'rep.off': 'इसलिए रिपोर्ट में केवल डेटा तालिकाएँ होंगी, लिखित विवरण नहीं।',
   'rep.none': 'अभी कोई रिपोर्ट नहीं।', 'rep.ai': 'तालिकाएँ + Gemini विवरण', 'rep.tables': 'केवल तालिकाएँ', 'rep.pdf': 'PDF',
   'al.title': 'सामुदायिक चेतावनियाँ',
-  'al.intro': 'आसपास के निवासियों के लिए अंग्रेज़ी, तमिल और हिंदी में चेतावनी, जिसे Gemini विसंगति के निदान से लिखता है। पाठ कॉपी करके अपने SMS या मैसेजिंग चैनल में डालें; यह ऐप ख़ुद संदेश नहीं भेजता। भेजने से पहले तमिल और हिंदी पाठ किसी मातृभाषी से जँचवा लें।',
+  'al.intro': 'आसपास के निवासियों के लिए अंग्रेज़ी, तमिल, हिंदी, तेलुगु और कन्नड़ में चेतावनी, जिसे Gemini विसंगति के निदान से लिखता है। पाठ कॉपी करके अपने SMS या मैसेजिंग चैनल में डालें; यह ऐप ख़ुद संदेश नहीं भेजता। भेजने से पहले हर अनुवाद उस भाषा के किसी मातृभाषी से जँचवा लें।',
   'al.off': 'इसलिए चेतावनियाँ नहीं लिखी जा सकतीं।',
   'al.noDiag': 'अभी किसी विसंगति का निदान नहीं हुआ। चेतावनी निदान से लिखी जाती है, इसलिए लाइव पृष्ठ पर कोई परिदृश्य शुरू करें और निदान का इंतज़ार करें।',
   'al.choose': 'विसंगति चुनें…', 'al.write': 'चेतावनियाँ लिखें', 'al.copy': 'कॉपी करें', 'al.copied': 'कॉपी हो गया', 'al.anomaly': 'विसंगति',
@@ -510,6 +530,14 @@ const hi: Record<Key, string> = {
   'b.vRun': '8 चित्रों पर चलाएँ', 'b.vNeeds': 'Gemini का कॉन्फ़िगर होना ज़रूरी है।', 'b.frame': 'चित्र {n}', 'b.clean': 'साफ़ पानी', 'b.drawn': 'बनाया गया: {x}',
   'b.reported': 'बताया गया: {x}', 'b.nothing': 'कुछ नहीं', 'b.labels': '{a}/{b} लेबल', 'b.failed': 'विफल: {e}',
   'b.vNote': 'चित्र प्रोग्राम से बनाए गए नमूने हैं, इसलिए यह प्रणाली के काम करने को मापता है, असली झील की फ़ोटो पर सटीकता को नहीं।',
+  'rec.title': 'पिछला दर्ज माप', 'rec.intro': '{when} को scripts/run_benchmarks.py ने सहेजा: {n} प्रदूषण परिदृश्य, नाव की गति ×{speed}, मॉडल {model}. सिम्युलेटर के छिपे सच से मापा गया, फ़ील्ड परिणाम नहीं।',
+  'rec.none': 'अभी कोई माप दर्ज नहीं है। दर्ज करने के लिए: cd backend && .venv/bin/python scripts/run_benchmarks.py',
+  'rec.sum': '{traced} प्रदूषण धाराएँ स्रोत तक खोजी गईं: औसत त्रुटि {med} मी, सबसे ज़्यादा {max} मी। पहचान सटीकता {p}, रिकॉल {r}। दृश्य निरीक्षक {v}।',
+  'rec.sc': 'परिदृश्य', 'rec.traced': 'खोजा गया', 'rec.err': 'स्रोत त्रुटि', 'rec.lat': 'देरी p50 / p95', 'rec.p': 'सटीकता', 'rec.r': 'रिकॉल', 'rec.yes': 'हाँ', 'rec.no': 'नहीं',
+  'map.aria': 'झील का नक्शा: नाव का रास्ता, रीडिंग और प्रदूषण स्रोत', 'map.sumBoat': 'नाव: ज़ोन {z}, {mode}।', 'map.sumAnom': 'खुली विसंगति #{id}, ज़ोन {z}।',
+  'map.sumSrc': 'विसंगति #{id}: स्रोत {p} के पास खोजा गया।', 'map.sumNone': 'कोई खुली विसंगति नहीं।', 'map.sumZone': 'ज़ोन {z}: {s}।',
+  'far.oxy': 'नाव ने मापी ऑक्सीजन: {lvl} ({v} mg/L)', 'far.oxy.very_low': 'बहुत कम', 'far.oxy.low': 'कम', 'far.oxy.ok': 'सामान्य',
+  'far.oxy.very_high': 'बहुत ज़्यादा (शैवाल)', 'far.nitRaised': 'नाइट्रेट झील के सामान्य स्तर से ज़्यादा',
   // hackathon additions: impact page, farmer view, first alert, live voice, fish-health factor names
   "nav.impact": "असर", "nav.impact.s": "असर", "hdr.sections": "अनुभाग", "hdr.view": "दृश्य", "view.officer": "अधिकारी", "view.farmer": "मछली पालक", "live.stTracing": "{zone} क्षेत्र में प्रदूषण का पीछा कर रही है",
   "live.stAnomaly": "{zone} क्षेत्र में विसंगति मिली", "live.stZone": "{zone} क्षेत्र में मछलियों को ख़तरा: {s}", "live.stOk": "सभी क्षेत्र स्वस्थ, कोई विसंगति नहीं",
@@ -545,7 +573,7 @@ const hi: Record<Key, string> = {
   "fx.hour_sin": "दिन का समय", "fx.hour_cos": "दिन का समय", "fx.missing_frac_1h": "छूटा हुआ डेटा, पिछला घंटा",
 }
 
-const DICT: Record<Lang, Record<Key, string>> = { en, ta, hi }
+const DICT: Record<Lang, Record<Key, string>> = { en, ta, hi, te, kn }
 export type T = (key: Key, vars?: Record<string, string | number | null | undefined>) => string
 /** Translate a key built at run time (for example `cause.${code}`); returns `fallback` when there is no such key. */
 export type TMaybe = (key: string, fallback: string, vars?: Record<string, string | number | null | undefined>) => string
@@ -557,7 +585,7 @@ interface Ctx { lang: Lang; setLang: (l: Lang) => void; t: T; tm: TMaybe; speech
 const I18n = createContext<Ctx>(null as never)
 
 function initial(): Lang {
-  const q = new URLSearchParams(location.search).get('lang')            // ?lang=ta|hi|en opens the app in that language
+  const q = new URLSearchParams(location.search).get('lang')            // ?lang=en|ta|hi|te|kn opens the app in that language
   if (q && q in DICT) return q as Lang
   try {
     const s = localStorage.getItem('lang')

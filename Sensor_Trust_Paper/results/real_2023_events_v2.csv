@@ -1,0 +1,241 @@
+event,sensor,ftype,start,end,dur_h,magnitude,detected,method,seed
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,Static rules,11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,Static rules,11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,Static rules,11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,Static rules,11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,Static rules,11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,Static rules,11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,Static rules,11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,True,Static rules,11
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,Rolling robust z,11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,Rolling robust z,11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,Rolling robust z,11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,Rolling robust z,11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,Rolling robust z,11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,Rolling robust z,11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,Rolling robust z,11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,False,Rolling robust z,11
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,Isolation Forest,11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,Isolation Forest,11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,Isolation Forest,11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,Isolation Forest,11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,Isolation Forest,11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,Isolation Forest,11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,Isolation Forest,11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,False,Isolation Forest,11
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,Autoencoder,11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,Autoencoder,11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,Autoencoder,11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,Autoencoder,11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,Autoencoder,11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,Autoencoder,11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,Autoencoder,11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,True,Autoencoder,11
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,Trust layer (this work),11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,Trust layer (this work),11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,Trust layer (this work),11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,Trust layer (this work),11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,Trust layer (this work),11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,Trust layer (this work),11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,Trust layer (this work),11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,True,Trust layer (this work),11
+0,temperature_c,bias,6371,6730,29.916666666666668,1.5430335125579169,True,"Trust layer, training baseline",11
+1,temperature_c,stuck,3191,3604,34.416666666666664,2.432825389194574,True,"Trust layer, training baseline",11
+2,tds_ppm,bias,5792,6222,35.833333333333336,1.912963223641694,True,"Trust layer, training baseline",11
+3,temperature_c,drift,7108,8263,96.25,2.268573470224741,True,"Trust layer, training baseline",11
+4,tds_ppm,fouling,4644,5272,52.333333333333336,1.8529518475013709,True,"Trust layer, training baseline",11
+5,ph,drift,8728,9375,53.916666666666664,2.144923038071753,True,"Trust layer, training baseline",11
+6,temperature_c,stuck,2538,2914,31.333333333333332,2.381822911000291,True,"Trust layer, training baseline",11
+7,ph,noise,4177,4419,20.166666666666668,1.8737559688806096,True,"Trust layer, training baseline",11
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,True,Static rules,22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,Static rules,22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,Static rules,22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,True,Static rules,22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,Static rules,22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,Static rules,22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,Static rules,22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,Static rules,22
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,False,Rolling robust z,22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,Rolling robust z,22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,Rolling robust z,22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,True,Rolling robust z,22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,Rolling robust z,22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,Rolling robust z,22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,Rolling robust z,22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,Rolling robust z,22
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,False,Isolation Forest,22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,Isolation Forest,22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,Isolation Forest,22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,False,Isolation Forest,22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,Isolation Forest,22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,Isolation Forest,22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,Isolation Forest,22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,Isolation Forest,22
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,False,Autoencoder,22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,Autoencoder,22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,Autoencoder,22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,True,Autoencoder,22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,Autoencoder,22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,Autoencoder,22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,Autoencoder,22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,Autoencoder,22
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,True,Trust layer (this work),22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,Trust layer (this work),22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,Trust layer (this work),22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,True,Trust layer (this work),22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,Trust layer (this work),22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,Trust layer (this work),22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,Trust layer (this work),22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,Trust layer (this work),22
+0,ph,stuck,9015,9158,11.916666666666666,2.4797875314013798,True,"Trust layer, training baseline",22
+1,temperature_c,stuck,4545,4972,35.583333333333336,2.7554419848555667,True,"Trust layer, training baseline",22
+2,temperature_c,bias,3436,3819,31.916666666666668,1.5752119426096245,True,"Trust layer, training baseline",22
+3,temperature_c,stuck,7906,8129,18.583333333333332,1.6547746627966633,True,"Trust layer, training baseline",22
+4,tds_ppm,stuck,6998,7218,18.333333333333332,2.7724791057359868,True,"Trust layer, training baseline",22
+5,tds_ppm,noise,5323,5400,6.416666666666667,2.5719303204269295,True,"Trust layer, training baseline",22
+6,ph,bias,6310,6518,17.333333333333332,1.7016169939223782,True,"Trust layer, training baseline",22
+7,temperature_c,stuck,5803,6026,18.583333333333332,1.7105887276469698,True,"Trust layer, training baseline",22
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,Static rules,33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,Static rules,33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,Static rules,33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,Static rules,33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,Static rules,33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,True,Static rules,33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,True,Static rules,33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,Static rules,33
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,Rolling robust z,33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,Rolling robust z,33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,Rolling robust z,33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,Rolling robust z,33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,Rolling robust z,33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,True,Rolling robust z,33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,False,Rolling robust z,33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,Rolling robust z,33
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,Isolation Forest,33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,Isolation Forest,33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,Isolation Forest,33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,Isolation Forest,33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,Isolation Forest,33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,False,Isolation Forest,33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,False,Isolation Forest,33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,Isolation Forest,33
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,Autoencoder,33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,Autoencoder,33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,Autoencoder,33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,Autoencoder,33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,Autoencoder,33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,True,Autoencoder,33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,True,Autoencoder,33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,Autoencoder,33
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,Trust layer (this work),33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,Trust layer (this work),33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,Trust layer (this work),33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,Trust layer (this work),33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,Trust layer (this work),33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,True,Trust layer (this work),33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,True,Trust layer (this work),33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,Trust layer (this work),33
+0,ph,stuck,8100,8376,23.0,1.8813743302482029,True,"Trust layer, training baseline",33
+1,tds_ppm,noise,8890,9039,12.416666666666666,2.3145882929166497,True,"Trust layer, training baseline",33
+2,ph,spikes,7639,7781,11.833333333333334,1.790083722410103,True,"Trust layer, training baseline",33
+3,temperature_c,bias,3878,4241,30.25,2.769871437982072,True,"Trust layer, training baseline",33
+4,temperature_c,spikes,4947,5145,16.5,2.914032871427579,True,"Trust layer, training baseline",33
+5,ph,spikes,4524,4650,10.5,1.6251062213079703,True,"Trust layer, training baseline",33
+6,tds_ppm,stuck,5314,5473,13.25,2.479494071766493,True,"Trust layer, training baseline",33
+7,tds_ppm,noise,3219,3306,7.25,1.5215984572785146,True,"Trust layer, training baseline",33
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,Static rules,44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,Static rules,44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,Static rules,44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,Static rules,44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,Static rules,44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,Static rules,44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,Static rules,44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,True,Static rules,44
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,Rolling robust z,44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,Rolling robust z,44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,Rolling robust z,44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,Rolling robust z,44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,Rolling robust z,44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,Rolling robust z,44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,Rolling robust z,44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,True,Rolling robust z,44
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,Isolation Forest,44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,Isolation Forest,44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,Isolation Forest,44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,Isolation Forest,44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,Isolation Forest,44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,Isolation Forest,44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,Isolation Forest,44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,False,Isolation Forest,44
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,Autoencoder,44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,Autoencoder,44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,Autoencoder,44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,Autoencoder,44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,Autoencoder,44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,Autoencoder,44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,Autoencoder,44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,True,Autoencoder,44
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,Trust layer (this work),44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,Trust layer (this work),44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,Trust layer (this work),44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,Trust layer (this work),44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,Trust layer (this work),44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,Trust layer (this work),44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,Trust layer (this work),44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,True,Trust layer (this work),44
+0,ph,bias,6963,7218,21.25,2.953775922216633,True,"Trust layer, training baseline",44
+1,tds_ppm,bias,2423,2937,42.833333333333336,2.006942923448876,True,"Trust layer, training baseline",44
+2,tds_ppm,spikes,5418,5623,17.083333333333332,2.117101171301061,True,"Trust layer, training baseline",44
+3,tds_ppm,spikes,6139,6302,13.583333333333334,1.6027933191884798,True,"Trust layer, training baseline",44
+4,ph,stuck,4807,5165,29.833333333333332,1.6080824733168835,True,"Trust layer, training baseline",44
+5,tds_ppm,noise,3893,4089,16.333333333333332,1.6731668879954684,True,"Trust layer, training baseline",44
+6,tds_ppm,fouling,7866,8338,39.333333333333336,2.631776210933979,True,"Trust layer, training baseline",44
+7,temperature_c,stuck,8935,9082,12.25,2.652933261029724,True,"Trust layer, training baseline",44
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,Static rules,55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,Static rules,55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,Static rules,55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,True,Static rules,55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,Static rules,55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,True,Static rules,55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,Static rules,55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,Static rules,55
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,Rolling robust z,55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,Rolling robust z,55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,Rolling robust z,55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,True,Rolling robust z,55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,Rolling robust z,55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,True,Rolling robust z,55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,Rolling robust z,55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,Rolling robust z,55
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,Isolation Forest,55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,Isolation Forest,55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,Isolation Forest,55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,False,Isolation Forest,55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,Isolation Forest,55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,False,Isolation Forest,55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,Isolation Forest,55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,Isolation Forest,55
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,Autoencoder,55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,Autoencoder,55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,Autoencoder,55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,True,Autoencoder,55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,Autoencoder,55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,True,Autoencoder,55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,Autoencoder,55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,Autoencoder,55
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,Trust layer (this work),55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,Trust layer (this work),55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,Trust layer (this work),55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,True,Trust layer (this work),55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,Trust layer (this work),55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,True,Trust layer (this work),55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,Trust layer (this work),55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,Trust layer (this work),55
+0,ph,spikes,3852,4112,21.666666666666668,1.845145725917933,True,"Trust layer, training baseline",55
+1,temperature_c,noise,5065,5302,19.75,2.818733241250816,True,"Trust layer, training baseline",55
+2,temperature_c,spikes,2780,2960,15.0,1.94215630285075,True,"Trust layer, training baseline",55
+3,tds_ppm,fouling,7229,7904,56.25,1.6627478594611556,True,"Trust layer, training baseline",55
+4,tds_ppm,drift,5962,6835,72.75,1.8691305399037028,True,"Trust layer, training baseline",55
+5,temperature_c,spikes,9086,9257,14.25,1.7109757484789099,True,"Trust layer, training baseline",55
+6,temperature_c,spikes,8358,8610,21.0,2.2877692992026586,True,"Trust layer, training baseline",55
+7,temperature_c,spikes,5638,5716,6.5,2.665422143783286,True,"Trust layer, training baseline",55

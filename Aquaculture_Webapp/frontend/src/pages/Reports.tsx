@@ -7,8 +7,13 @@ import { useLive } from '../store'
 
 interface Report { id: number; ts: number; title: string; ai: number; markdown: string | null }
 interface AlertText { title: string; body: string }
-interface AlertRow { id: number; ts: number; anomaly_id: number; body: { english: AlertText; tamil: AlertText; hindi: AlertText; model?: string } }
-const LANGS = [['english', 'English', 'en'], ['tamil', 'தமிழ் · Tamil', 'ta'], ['hindi', 'हिन्दी · Hindi', 'hi']] as const
+// Alerts written before Telugu and Kannada were added have only the first three languages
+interface AlertRow {
+  id: number; ts: number; anomaly_id: number
+  body: { english: AlertText; tamil: AlertText; hindi: AlertText; telugu?: AlertText; kannada?: AlertText; model?: string }
+}
+const LANGS = [['english', 'English', 'en'], ['tamil', 'தமிழ் · Tamil', 'ta'], ['hindi', 'हिन्दी · Hindi', 'hi'],
+  ['telugu', 'తెలుగు · Telugu', 'te'], ['kannada', 'ಕನ್ನಡ · Kannada', 'kn']] as const
 
 export function Reports() {
   const { live } = useLive()
