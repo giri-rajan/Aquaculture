@@ -9,8 +9,24 @@ Figure scripts are not included.
     pip install -r requirements.txt
     python training/generate_aquaculture_dataset.py   # writes the 5-pond dataset + ground truth (seed 42)
 
-The field-record scripts read the public datasets from `../../Real Datasets` (the "Real Datasets"
-folder next to "Aquacultur WS"). Set `REAL_DATA_DIR` to use another location.
+### Public field records (Section 5.6)
+
+The raw public datasets are not stored in this repository. Download them and place the files in one folder:
+
+| Dataset | Files used | Download | Cite |
+|---|---|---|---|
+| IoT aquaponics fish-pond datasets (ESP32, Nigeria, 2021) | `IoTpond1.csv`, `IoTPond2.csv` ... `IoTPond12.csv` | https://www.kaggle.com/datasets/ogbuokiriblessing/sensor-based-aquaponics-fish-pond-datasets (DOI 10.34740/kaggle/dsv/2681778) | Udanor et al. (2022), Data in Brief 43, 108400, https://doi.org/10.1016/j.dib.2022.108400 |
+| Aquaponic fish-pond water quality (Indonesia, 2023) | `pond_iot_2023_raw.csv` (raw), `pond_iot_2023.csv` (filtered) | https://data.mendeley.com/datasets/yd36bx6f8f (DOI 10.17632/yd36bx6f8f) | Siswanto et al. (2023), Data in Brief, 109248, https://doi.org/10.1016/j.dib.2023.109248 |
+
+Rename the downloaded files to the names above if they differ. By default the scripts look for a folder
+named `Real Datasets` two levels above this one:
+
+    My PhD/
+      Real Datasets/            <- the files above
+      Aquacultur WS/
+        Sensor_Trust_Paper/     <- this folder
+
+or set `REAL_DATA_DIR=/path/to/folder`.
 All results are written to `results/`.
 
 ## Script -> paper section

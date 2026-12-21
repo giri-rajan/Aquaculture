@@ -26,3 +26,4 @@ Aquaculture_Webapp/backend/data/reports/
 
 # Local browser-automation output
 .playwright-mcp/
+Sensor_Trust_Paper/training/*.csv
